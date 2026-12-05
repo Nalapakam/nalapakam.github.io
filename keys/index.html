@@ -4,31 +4,98 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Getting an API key for Nalapakam</title>
+<meta name="description" content="Nalapakam is a recipe book for iPhone and iPad. It reads recipes from notes, photos, web pages and cooking videos, scales them, plans the week, shops for it and cooks with you step by step.">
+<meta property="og:title" content="Getting an API key for Nalapakam">
+<meta property="og:description" content="Nalapakam is a recipe book for iPhone and iPad. It reads recipes from notes, photos, web pages and cooking videos, scales them, plans the week, shops for it and cooks with you step by step.">
+<meta property="og:image" content="https://nalapakam.github.io/img/library.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../img/icon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <style>
-:root { --bg: #FAF6EF; --ink: #2B2420; --muted: #6F655C; --accent: #C2502E; --rule: #E4DCCF; }
-@media (prefers-color-scheme: dark) { :root { --bg: #1C1917; --ink: #F2ECE4; --muted: #A89F95; --accent: #E0764F; --rule: #3A332D; } }
+:root { --bg: #FAF6EF; --card: #F2EBE0; --ink: #2B2420; --muted: #6F655C; --accent: #C2502E; --rule: #E4DCCF; --shadow: rgba(60, 40, 20, 0.18); }
+@media (prefers-color-scheme: dark) { :root { --bg: #1C1917; --card: #26211D; --ink: #F2ECE4; --muted: #A89F95; --accent: #E0764F; --rule: #3A332D; --shadow: rgba(0, 0, 0, 0.5); } }
 * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-main { max-width: 680px; margin: 0 auto; padding: 40px 16px 64px; }
+main { max-width: 680px; margin: 0 auto; padding: 28px 16px 64px; }
+main.wide { max-width: 1000px; }
 h1 { font-family: Georgia, serif; font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
-h2 { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 36px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
-p { margin: 0 0 14px; }
+h1 em, h3 em, .feature h2 em { font-style: italic; }
+h2 { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 40px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+h3 { font-family: Georgia, serif; font-size: 21px; font-weight: normal; margin: 26px 0 6px; }
+p, ul, ol { margin: 0 0 14px; }
+li { margin-bottom: 6px; }
 a { color: var(--accent); }
 .updated { color: var(--muted); margin-bottom: 24px; }
-code { font: 15px ui-monospace, Menlo, monospace; }
-nav { margin-bottom: 32px; font-size: 15px; }
-nav a { margin-right: 16px; }
+code, kbd { font: 15px ui-monospace, Menlo, monospace; }
+kbd { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 1px 6px; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-bottom: 32px; font-size: 15px; }
+nav a { text-decoration: none; }
+nav a.home { display: flex; align-items: center; gap: 8px; color: var(--ink); font-family: Georgia, serif; font-size: 19px; margin-right: auto; }
+nav a.home img { width: 28px; height: 28px; border-radius: 7px; }
+.note { background: var(--card); border-radius: 14px; padding: 14px 16px; }
+.muted { color: var(--muted); }
+footer { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule); }
+footer a { margin-right: 14px; }
+
+/* Screenshots: a phone-shaped frame, sized for a phone column. */
+.shot { display: block; width: 100%; max-width: 270px; height: auto; border-radius: 30px; border: 1px solid var(--rule); box-shadow: 0 18px 40px -18px var(--shadow); background: var(--card); }
+.shot.tablet { max-width: 100%; border-radius: 22px; }
+figure { margin: 0; }
+figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align: center; }
+
+/* Home page */
+.hero { text-align: center; padding: 12px 0 8px; }
+.hero .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 30px -12px var(--shadow); }
+.hero h1 { font-size: 46px; margin: 16px 0 6px; }
+.hero .lede { font-size: 20px; max-width: 600px; margin: 0 auto 10px; }
+.hero .meaning { color: var(--muted); font-size: 15px; max-width: 560px; margin: 0 auto 26px; }
+.trio { display: flex; justify-content: center; gap: 18px; margin: 30px 0 10px; }
+.trio .shot { max-width: 230px; }
+.trio figure:nth-child(1), .trio figure:nth-child(3) { margin-top: 34px; }
+.pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
+.pills li { margin: 0; padding: 5px 13px; border: 1px solid var(--rule); border-radius: 999px; font-size: 15px; color: var(--muted); }
+.feature { display: grid; grid-template-columns: 1fr 270px; gap: 48px; align-items: center; padding: 56px 0; border-top: 1px solid var(--rule); }
+.feature.flip { grid-template-columns: 270px 1fr; }
+.feature.flip .words { order: 2; }
+.feature .kicker { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.feature h2 { font-family: Georgia, serif; font-size: 30px; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--ink); border: 0; margin: 0 0 12px; padding: 0; }
+.feature ul { padding-left: 20px; }
+.feature.two { grid-template-columns: 1fr 440px; }
+.pair { display: flex; gap: 16px; }
+.pair figure { flex: 1; }
+.pair .shot { max-width: 212px; }
+.wide-shot { padding: 56px 0; border-top: 1px solid var(--rule); }
+.wide-shot .words { max-width: 640px; margin: 0 auto 26px; text-align: center; }
+.wide-shot .shot { max-width: 760px; margin: 0 auto; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 10px; }
+.card { background: var(--card); border-radius: 16px; padding: 18px; }
+.card h3 { margin-top: 0; font-size: 19px; }
+.card p { margin: 0; font-size: 16px; }
+.cta { text-align: center; padding: 48px 0 8px; border-top: 1px solid var(--rule); }
+.toc { columns: 2; padding-left: 20px; }
+@media (max-width: 760px) {
+  .hero h1 { font-size: 38px; }
+  .trio { gap: 10px; }
+  .trio figure:nth-child(1), .trio figure:nth-child(3) { display: none; }
+  .feature, .feature.flip, .feature.two { grid-template-columns: 1fr; gap: 26px; padding: 44px 0; }
+  .feature.flip .words { order: 0; }
+  .feature figure, .feature .pair { justify-self: center; }
+  .pair .shot { max-width: 160px; }
+  .grid { grid-template-columns: 1fr; }
+  .toc { columns: 1; }
+}
 </style>
 </head>
 <body><main>
-<nav><a href="../">Nalapakam</a><a href="../privacy/">Privacy</a><a href="../support/">Support</a><a href="../keys/">API keys</a></nav>
+<nav><a class="home" href="../"><img src="../img/icon.png" alt="">Nalapakam</a><a href="../guide/">Guide</a><a href="../support/">Support</a><a href="../keys/">API keys</a><a href="../privacy/">Privacy</a></nav>
 <h1>Getting an API key</h1>
 <p class="updated">For Nalapakam's optional AI reading.</p>
-<p>Nalapakam works without a key: recipes are read on your iPhone. A key from Anthropic, OpenAI or Google lets their models read long notes, photos and videos far better. You need only one. The key is yours: it is billed to your own account with that company, stays in your iPhone's Keychain, and is sent only to that company.</p>
-<p><strong>Which one?</strong> Gemini is the only one that can read a YouTube video or a video file itself, and it hears Indian languages best, so it is the most useful single key. Google offers a free tier with daily limits. Claude and GPT read text and photos very well and need a little prepaid credit.</p>
+<p>Nalapakam works without a key: recipes are read by Apple Intelligence where your iPhone has it, or by the free ChatGPT, Claude or Gemini app. A key lets a model read long notes, photos and videos straight away, inside the app. You need only one. The key is yours: it is billed to your own account with that company (Google’s Gemini key is free within daily limits), stays in your iPhone's Keychain, and is sent only to that company.</p>
+<p><strong>Which one?</strong> Gemini. It is free, it is the only one that can read a YouTube video, a reel or a video file itself, and it hears Indian languages best. Claude and GPT read text and photos very well and need a little prepaid credit.</p>
 <p>A ChatGPT, Claude or Gemini chat subscription does not include API access; the key comes from each company's developer site.</p>
 
-<h2 id="gemini">Google Gemini</h2>
+<h2 id="gemini">Google Gemini (free)</h2>
 <p>1. Go to <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> and sign in with your Google account.</p>
 <p>2. Choose <em>Create API key</em>. If you are asked for a project, let it create one.</p>
 <p>3. Copy the key. It starts with <code>AQ.</code> (older keys start with <code>AIza</code>; both work).</p>
@@ -45,11 +112,15 @@ nav a { margin-right: 16px; }
 <p>3. Under <em>API keys</em>, choose <em>Create new secret key</em>, name it Nalapakam, and copy it. It starts with <code>sk-</code> and is shown only once.</p>
 
 <h2>Adding it to Nalapakam</h2>
-<p>1. In Nalapakam, open <em>Settings</em>, then <em>Anthropic API</em>, <em>OpenAI API</em> or <em>Google Gemini API</em> under Reading recipes.</p>
+<p>1. Open <em>Settings</em>. Under <em>Reading recipes</em>, tap <em>Google Gemini key</em>; for Claude or GPT, tap <em>Other popular models</em> and then the one you have.</p>
 <p>2. Paste the key and save. Nalapakam shows what it will send to that company and asks before saving.</p>
-<p>3. With more than one key, <em>Settings › Order</em> sets which is tried first.</p>
+<p>3. With more than one way to read (several keys, or Apple Intelligence as well), <em>Order</em> appears under them and sets which is tried first; if one fails or runs out, the next takes over.</p>
+<p>4. <em>Use my API keys</em> switches the keys off without deleting them.</p>
 
 <h2>Keeping it safe</h2>
 <p>Treat a key like a password: do not share it or post it, including in a support issue. You can delete it at the company's site at any time, and remove it from Nalapakam in Settings. Spending limits in each company's billing settings cap what a key can cost.</p>
-</main></body>
+</main>
+<footer><a href="../guide/">Guide</a><a href="../support/">Support</a><a href="../keys/">API keys</a><a href="../privacy/">Privacy</a><br>
+Nalapakam has no accounts, ads or tracking. Your recipes stay on your devices and in your own iCloud.</footer>
+</body>
 </html>
