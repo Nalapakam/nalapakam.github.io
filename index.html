@@ -73,8 +73,24 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align:
 .card h3 { margin-top: 0; font-size: 19px; }
 .card p { margin: 0; font-size: 16px; }
 .cta { text-align: center; padding: 48px 0 8px; border-top: 1px solid var(--rule); }
+.cta h2 { font-family: Georgia, serif; font-size: 30px; letter-spacing: 0; text-transform: none; color: var(--ink); border: 0; margin: 0 0 12px; padding: 0; }
+.cta .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 22px 0 18px; }
+.button { display: inline-block; padding: 11px 22px; border-radius: 999px; background: var(--accent); color: #FFF; text-decoration: none; font-weight: 600; }
+.button.quiet { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.wide-shot .kicker { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.wide-shot .words h2 { font-family: Georgia, serif; font-size: 30px; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--ink); border: 0; margin: 0 0 12px; padding: 0; }
 .toc { columns: 2; padding-left: 20px; }
+
+/* Guide: a screenshot or clip after each section's words. */
+.guide-shots { display: flex; justify-content: center; gap: 16px; margin: 18px 0 8px; }
+.guide-shots .shot { max-width: 240px; }
+.credit { color: var(--muted); font-size: 13px; }
+.credits li { font-size: 15px; }
+footer .fine { margin-top: 10px; }
+footer .fine a { margin-right: 0; }
 @media (max-width: 760px) {
+  nav a.home { flex-basis: 100%; }
+  .guide-shots .shot { max-width: 160px; }
   .hero h1 { font-size: 38px; }
   .trio { gap: 10px; }
   .trio figure:nth-child(1), .trio figure:nth-child(3) { display: none; }
@@ -173,11 +189,11 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align:
 <p>Cook mode shows one step in large type, keeps the screen awake and lights the stove when you start.</p>
 <ul>
 <li>Timers that ring even when you leave the app.</li>
-<li>The source video beside the step, jumping to the moment that step is shown.</li>
+<li>The source video above the step, jumping to the moment the cook shows it, so you can watch how it is done.</li>
 <li>Hands covered in dough? Say <kbd>next</kbd>, <kbd>back</kbd>, <kbd>read it</kbd>, <kbd>start timer</kbd>, <kbd>pause</kbd> or <kbd>play</kbd>. Listening happens on your iPhone; nothing is recorded or sent.</li>
 </ul>
 </div>
-<figure><img class="shot" src="img/cook.webp" width="600" height="1304" alt="Cook mode in dark colours with a step, a timer button and large next and back buttons" loading="lazy"></figure>
+<figure><video class="shot" src="img/cook-video.mp4" poster="img/cook-poster.webp" width="600" height="1304" autoplay muted loop playsinline preload="metadata" aria-label="Cook mode moving from step 1 to step 3 while the YouTube video above jumps to the moment each step is shown"></video><figcaption>Video by <a href="https://www.youtube.com/watch?v=L1DXRGgBDr4">Piping Pot Curry</a> (CC BY)</figcaption></figure>
 </section>
 
 <section class="feature flip">
@@ -196,8 +212,8 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align:
 
 <section class="wide-shot">
 <div class="words">
-<p class="kicker" style="color:var(--accent);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px">iPad and foldables</p>
-<h2 style="font-family:Georgia,serif;font-size:30px;text-transform:none;letter-spacing:0;color:var(--ink);border:0;margin:0 0 12px;padding:0">Like an <em>open</em> cookbook</h2>
+<p class="kicker">iPad and foldables</p>
+<h2>Like an <em>open</em> cookbook</h2>
 <p>On an iPad, or an iPhone that opens out, a recipe spreads across two pages: ingredients on the left, method on the right. Cook mode puts the video on one side and the step on the other.</p>
 </div>
 <figure><img class="shot tablet" src="img/ipad.webp" width="1100" height="1428" alt="An iPad showing a recipe across two pages: picture and ingredients left, method and source right" loading="lazy"></figure>
@@ -227,13 +243,15 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align:
 </section>
 
 <section class="cta">
-<h2 style="border:0">Get started</h2>
-<p>New to Nalapakam? The <a href="guide/">guide</a> walks through your first recipe, the shopping list, the plan and cook mode.</p>
-<p>Questions or ideas: <a href="support/">support</a>.</p>
+<h2>Cook your <em>first</em> recipe</h2>
+<p>Nalapakam is in testing now, ahead of the App Store. To try it, ask for a TestFlight invitation.</p>
+<div class="buttons"><a class="button" href="https://github.com/Nalapakam/nalapakam.github.io/issues">Ask to try it</a><a class="button quiet" href="guide/">Read the guide</a></div>
+<p class="muted">Questions or ideas: <a href="support/">support</a>.</p>
 </section>
 
 </main>
-<footer><a href="guide/">Guide</a><a href="support/">Support</a><a href="keys/">API keys</a><a href="privacy/">Privacy</a><br>
-Nalapakam has no accounts, ads or tracking. Your recipes stay on your devices and in your own iCloud.</footer>
+<footer><a href="guide/">Guide</a><a href="support/">Support</a><a href="keys/">API keys</a><a href="privacy/">Privacy</a><a href="credits/">Credits</a><br>
+Nalapakam has no accounts, ads or tracking. Your recipes stay on your devices and in your own iCloud.
+<div class="fine">© 2026 Nalapakam. Food photos in the screenshots are public domain or CC0; the cooking video is by <a href="https://www.youtube.com/watch?v=L1DXRGgBDr4">Piping Pot Curry</a> (CC BY). <a href="credits/">Credits</a>.</div></footer>
 </body>
 </html>

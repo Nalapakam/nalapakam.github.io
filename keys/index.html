@@ -73,8 +73,24 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align:
 .card h3 { margin-top: 0; font-size: 19px; }
 .card p { margin: 0; font-size: 16px; }
 .cta { text-align: center; padding: 48px 0 8px; border-top: 1px solid var(--rule); }
+.cta h2 { font-family: Georgia, serif; font-size: 30px; letter-spacing: 0; text-transform: none; color: var(--ink); border: 0; margin: 0 0 12px; padding: 0; }
+.cta .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 22px 0 18px; }
+.button { display: inline-block; padding: 11px 22px; border-radius: 999px; background: var(--accent); color: #FFF; text-decoration: none; font-weight: 600; }
+.button.quiet { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.wide-shot .kicker { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.wide-shot .words h2 { font-family: Georgia, serif; font-size: 30px; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--ink); border: 0; margin: 0 0 12px; padding: 0; }
 .toc { columns: 2; padding-left: 20px; }
+
+/* Guide: a screenshot or clip after each section's words. */
+.guide-shots { display: flex; justify-content: center; gap: 16px; margin: 18px 0 8px; }
+.guide-shots .shot { max-width: 240px; }
+.credit { color: var(--muted); font-size: 13px; }
+.credits li { font-size: 15px; }
+footer .fine { margin-top: 10px; }
+footer .fine a { margin-right: 0; }
 @media (max-width: 760px) {
+  nav a.home { flex-basis: 100%; }
+  .guide-shots .shot { max-width: 160px; }
   .hero h1 { font-size: 38px; }
   .trio { gap: 10px; }
   .trio figure:nth-child(1), .trio figure:nth-child(3) { display: none; }
@@ -120,7 +136,8 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align:
 <h2>Keeping it safe</h2>
 <p>Treat a key like a password: do not share it or post it, including in a support issue. You can delete it at the company's site at any time, and remove it from Nalapakam in Settings. Spending limits in each company's billing settings cap what a key can cost.</p>
 </main>
-<footer><a href="../guide/">Guide</a><a href="../support/">Support</a><a href="../keys/">API keys</a><a href="../privacy/">Privacy</a><br>
-Nalapakam has no accounts, ads or tracking. Your recipes stay on your devices and in your own iCloud.</footer>
+<footer><a href="../guide/">Guide</a><a href="../support/">Support</a><a href="../keys/">API keys</a><a href="../privacy/">Privacy</a><a href="../credits/">Credits</a><br>
+Nalapakam has no accounts, ads or tracking. Your recipes stay on your devices and in your own iCloud.
+<div class="fine">© 2026 Nalapakam. Food photos in the screenshots are public domain or CC0; the cooking video is by <a href="https://www.youtube.com/watch?v=L1DXRGgBDr4">Piping Pot Curry</a> (CC BY). <a href="../credits/">Credits</a>.</div></footer>
 </body>
 </html>
