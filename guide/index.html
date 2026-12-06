@@ -109,10 +109,10 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align:
 .g-pics .shot.laptop { max-width: 340px; }
 .g-pics .shot.page { max-width: 420px; margin: 0 auto; box-shadow: 0 4px 22px rgba(0,0,0,0.14); border-radius: 6px; }
 .g-pics figcaption { text-align: center; }
-/* The iPad | iPhone switch: stays at the top while scrolling; a section with both kinds shows only the chosen one. */
-.device-switch { position: sticky; top: 10px; z-index: 5; display: flex; width: max-content; margin: 18px auto 6px; padding: 4px; gap: 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--rule); box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
-.device-switch button { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 20px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
-.device-switch button[aria-pressed="true"] { background: var(--accent); color: #FFF; }
+/* The small iPad | iPhone switch above each set of pictures that has both; all of them move together. */
+.device-switch { flex-basis: 100%; display: flex; justify-content: center; gap: 4px; margin: 0 0 2px; }
+.device-switch button { font: inherit; font-size: 12px; font-weight: 600; padding: 3px 10px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--muted, var(--ink)); cursor: pointer; }
+.device-switch button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #FFF; }
 main.show-ipad .g.both .dev-phone, main.show-iphone .g.both .dev-big { display: none; }
 .credit { color: var(--muted); font-size: 13px; }
 .credits li { font-size: 15px; }
@@ -204,29 +204,6 @@ footer .fine a { margin-right: 0; }
 <ol class="toc">
 <li><a href="#first">Your first recipe</a></li><li><a href="#review">Checking it on Review</a></li><li><a href="#recipe">The recipe page</a></li><li><a href="#shopping">Shopping</a></li><li><a href="#plan">Planning meals</a></li><li><a href="#cook">Cook mode</a></li><li><a href="#voice">Voice control</a></li><li><a href="#languages">Other languages</a></li><li><a href="#share">Sharing and backup</a></li><li><a href="#reading">Who reads your recipes</a></li>
 </ol>
-<div class="device-switch" role="group" aria-label="Show pictures from">
-<button type="button" data-device="ipad" aria-pressed="true">iPad</button><button type="button" data-device="iphone" aria-pressed="false">iPhone</button>
-</div>
-<script>
-(function () {
-  var main = document.querySelector('main');
-  var buttons = document.querySelectorAll('.device-switch button');
-  function show(device) {
-    main.classList.toggle('show-iphone', device === 'iphone');
-    main.classList.toggle('show-ipad', device !== 'iphone');
-    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.device === device)); });
-  }
-  var saved = null;
-  try { saved = localStorage.getItem('guide-device'); } catch (e) {}
-  if (saved === 'iphone') show('iphone');
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      show(b.dataset.device);
-      try { localStorage.setItem('guide-device', b.dataset.device); } catch (e) {}
-    });
-  });
-})();
-</script>
 <section class="g" id="first"><div class="g-words"><h2>Your first recipe</h2>
 <p>Open the <strong>Add</strong> tab and pick whichever fits what you have:</p>
 <ul>
@@ -243,7 +220,7 @@ footer .fine a { margin-right: 0; }
 <p>Every import opens on <strong>Review</strong> before it is saved. Fix the title, servings and times, and look over the ingredients: an amount shown in amber is one the reader was unsure of. You can drag lines into order, merge two steps, add a group heading such as “For the tempering”, and give each step its moment in the video. Tap <em>Save</em> when it reads right, or <em>Read again with</em> another reader if the first try missed something.</p>
 <p>On an iPad, or an iPhone Duo opened out, Review spreads over two columns: the picture, details and ingredients on the left, the method, notes and link on the right.</p>
 </div>
-<div class="g-pics"><figure class="dev-phone"><img class="shot" src="../img/review.webp" width="600" height="1304" alt="Review of an imported Palak Paneer: title, servings, times and ingredients, with Discard and Save" loading="lazy"></figure><figure class="dev-big"><img class="shot tablet" src="../img/ipad-review.webp" width="1100" height="1467" alt="Review on an iPad: Palak Paneer’s picture, details and ingredients on the left, its five steps on the right, with Discard and Save" loading="lazy"></figure></div></section>
+<div class="g-pics"><div class="device-switch" role="group" aria-label="Show pictures from"><button type="button" data-device="ipad" aria-pressed="true">iPad</button><button type="button" data-device="iphone" aria-pressed="false">iPhone</button></div><figure class="dev-phone"><img class="shot" src="../img/review.webp" width="600" height="1304" alt="Review of an imported Palak Paneer: title, servings, times and ingredients, with Discard and Save" loading="lazy"></figure><figure class="dev-big"><img class="shot tablet" src="../img/ipad-review.webp" width="1100" height="1467" alt="Review on an iPad: Palak Paneer’s picture, details and ingredients on the left, its five steps on the right, with Discard and Save" loading="lazy"></figure></div></section>
 <section class="g both" id="recipe"><div class="g-words"><h2>The recipe page</h2>
 <ul>
 <li><strong>Servings.</strong> Use − and +, or ×½ and ×2; every amount changes with it. Nalapakam offers to keep a new number as the recipe’s usual yield.</li>
@@ -254,23 +231,23 @@ footer .fine a { margin-right: 0; }
 </ul>
 <p>On an iPad, or an iPhone Duo opened out, the recipe list stays on the left and the recipe you pick opens beside it, as a two-page spread.</p>
 </div>
-<div class="g-pics"><figure class="dev-phone"><img class="shot" src="../img/recipe.webp" width="600" height="1304" alt="A recipe page: photo, servings, ingredients and Shop for this" loading="lazy"></figure><figure class="dev-phone"><img class="shot" src="../img/method.webp" width="600" height="1304" alt="The method: numbered steps with timer chips" loading="lazy"></figure><figure class="dev-big"><img class="shot tablet" src="../img/ipad-library.webp" width="1100" height="1467" alt="An iPad with the recipe list on the left and Paneer Butter Masala open beside it" loading="lazy"></figure></div></section>
+<div class="g-pics"><div class="device-switch" role="group" aria-label="Show pictures from"><button type="button" data-device="ipad" aria-pressed="true">iPad</button><button type="button" data-device="iphone" aria-pressed="false">iPhone</button></div><figure class="dev-phone"><img class="shot" src="../img/recipe.webp" width="600" height="1304" alt="A recipe page: photo, servings, ingredients and Shop for this" loading="lazy"></figure><figure class="dev-phone"><img class="shot" src="../img/method.webp" width="600" height="1304" alt="The method: numbered steps with timer chips" loading="lazy"></figure><figure class="dev-big"><img class="shot tablet" src="../img/ipad-library.webp" width="1100" height="1467" alt="An iPad with the recipe list on the left and Paneer Butter Masala open beside it" loading="lazy"></figure></div></section>
 <section class="g both" id="shopping"><div class="g-words"><h2>Shopping</h2>
 <p>On a recipe, tap <strong>Shop for this</strong> beside the Ingredients heading. Circles appear; tick what you need (or <em>All</em>), then tap <em>Add 2 to Shopping</em>. Lines already on your list start ticked, so unticking one takes it off. Tap <em>✕ Shopping</em> or <em>Cancel</em> to leave without changes.</p>
 <p>Out of one thing? Press and hold that ingredient to put it on the list, or take it off. Listed ingredients show a small cart.</p>
 <p>The <strong>Shopping</strong> tab lists everything to buy with the recipe it is for. Tick items as you shop. <em>Add to Reminders</em> copies the list to Apple Reminders (choose the list in <em>Settings › Shopping</em>), which you can share with the family.</p>
 </div>
-<div class="g-pics"><figure class="dev-phone"><video class="shot" src="../img/shop-video.mp4" poster="../img/shop-poster.webp" width="600" height="1304" autoplay muted loop playsinline preload="metadata" aria-label="Lemon Rice: Shop for this, ticking mustard seeds, green chillies and lemon, then Add 3 to Shopping"></video></figure><figure class="dev-phone"><img class="shot" src="../img/shopping.webp" width="600" height="1304" alt="The Shopping tab: items to buy, each with the recipe it came from" loading="lazy"></figure><figure class="dev-big"><img class="shot tablet" src="../img/ipad-shop.webp" width="1100" height="1467" alt="Lemon Rice on an iPad in shopping mode: mustard seeds, green chillies and lemon ticked, and Add 3 to Shopping" loading="lazy"></figure></div></section>
+<div class="g-pics"><div class="device-switch" role="group" aria-label="Show pictures from"><button type="button" data-device="ipad" aria-pressed="true">iPad</button><button type="button" data-device="iphone" aria-pressed="false">iPhone</button></div><figure class="dev-phone"><video class="shot" src="../img/shop-video.mp4" poster="../img/shop-poster.webp" width="600" height="1304" autoplay muted loop playsinline preload="metadata" aria-label="Lemon Rice: Shop for this, ticking mustard seeds, green chillies and lemon, then Add 3 to Shopping"></video></figure><figure class="dev-phone"><img class="shot" src="../img/shopping.webp" width="600" height="1304" alt="The Shopping tab: items to buy, each with the recipe it came from" loading="lazy"></figure><figure class="dev-big"><img class="shot tablet" src="../img/ipad-shop.webp" width="1100" height="1467" alt="Lemon Rice on an iPad in shopping mode: mustard seeds, green chillies and lemon ticked, and Add 3 to Shopping" loading="lazy"></figure></div></section>
 <section class="g both" id="plan"><div class="g-words"><h2>Planning meals</h2>
 <p>On the <strong>Plan</strong> tab, tap + on a breakfast, lunch or dinner to choose a recipe, or use <em>Plan</em> on a recipe’s page. Hold a planned meal and drag it to move it. The cart at the top adds everything planned to Shopping.</p>
 <p>Nalapakam reminds you to start cooking the recipe’s own time before the meal, and the evening before when a recipe needs soaking or marinating. Set your meal times, or turn reminders off, in <em>Settings › Meal plan</em>.</p>
 </div>
-<div class="g-pics"><figure class="dev-phone"><img class="shot" src="../img/plan.webp" width="600" height="1304" alt="The Plan tab with recipes on breakfast, lunch and dinner" loading="lazy"></figure><figure class="dev-big"><img class="shot tablet" src="../img/ipad-plan.webp" width="1100" height="1467" alt="The Plan tab on an iPad, with the chosen dinner open beside the week" loading="lazy"></figure></div></section>
+<div class="g-pics"><div class="device-switch" role="group" aria-label="Show pictures from"><button type="button" data-device="ipad" aria-pressed="true">iPad</button><button type="button" data-device="iphone" aria-pressed="false">iPhone</button></div><figure class="dev-phone"><img class="shot" src="../img/plan.webp" width="600" height="1304" alt="The Plan tab with recipes on breakfast, lunch and dinner" loading="lazy"></figure><figure class="dev-big"><img class="shot tablet" src="../img/ipad-plan.webp" width="1100" height="1467" alt="The Plan tab on an iPad, with the chosen dinner open beside the week" loading="lazy"></figure></div></section>
 <section class="g both" id="cook"><div class="g-words"><h2>Cook mode</h2>
 <p>Tap <strong>Cook</strong>. One step fills the screen; the big arrow buttons go forward and back, and the list button shows every step. Timer chips start a countdown that rings even if you switch apps. If the recipe came from a video, the play button shows it above the step and jumps to the right moment each time you move on.</p>
 <p>On an iPad held upright the video runs across the top of the screen with the step and its ingredients below. On an iPad on its side, or an iPhone Duo opened out, the video sits beside the step; drag the handle between them to give either more room. Stand the Duo up like a laptop and the video fills the top screen.</p>
 </div>
-<div class="g-pics"><figure class="dev-phone"><video class="shot" src="../img/cook-video.mp4" poster="../img/cook-poster.webp" width="600" height="1304" autoplay muted loop playsinline preload="metadata" aria-label="Cook mode moving through the steps while the video jumps to each one"></video><figcaption>Video by <a href="https://www.youtube.com/watch?v=L1DXRGgBDr4">Piping Pot Curry</a> (CC BY)</figcaption></figure><figure class="dev-big"><video class="shot tablet" src="../img/ipad-cook-video.mp4" poster="../img/ipad-cook-poster.webp" width="1100" height="1466" autoplay muted loop playsinline preload="metadata" aria-label="Cook mode on an iPad: the video across the top jumps to each step"></video><figcaption>Video by <a href="https://www.youtube.com/watch?v=FaDiUr99NCg">Bhusanur.cooking</a> (CC BY)</figcaption></figure><figure class="dev-big"><img class="shot tablet" src="../img/duo-cook.webp" width="1100" height="774" alt="Cook mode on an open iPhone Duo: the video on the left, the step, its timer and ingredients on the right" loading="lazy"></figure><figure class="dev-big"><img class="shot tablet laptop" src="../img/duo-laptop.webp" width="800" height="1138" alt="An iPhone Duo stood up like a laptop: the video on top, the step below" loading="lazy"></figure></div></section>
+<div class="g-pics"><div class="device-switch" role="group" aria-label="Show pictures from"><button type="button" data-device="ipad" aria-pressed="true">iPad</button><button type="button" data-device="iphone" aria-pressed="false">iPhone</button></div><figure class="dev-phone"><video class="shot" src="../img/cook-video.mp4" poster="../img/cook-poster.webp" width="600" height="1304" autoplay muted loop playsinline preload="metadata" aria-label="Cook mode moving through the steps while the video jumps to each one"></video><figcaption>Video by <a href="https://www.youtube.com/watch?v=L1DXRGgBDr4">Piping Pot Curry</a> (CC BY)</figcaption></figure><figure class="dev-big"><video class="shot tablet" src="../img/ipad-cook-video.mp4" poster="../img/ipad-cook-poster.webp" width="1100" height="1466" autoplay muted loop playsinline preload="metadata" aria-label="Cook mode on an iPad: the video across the top jumps to each step"></video><figcaption>Video by <a href="https://www.youtube.com/watch?v=FaDiUr99NCg">Bhusanur.cooking</a> (CC BY)</figcaption></figure><figure class="dev-big"><img class="shot tablet" src="../img/duo-cook.webp" width="1100" height="774" alt="Cook mode on an open iPhone Duo: the video on the left, the step, its timer and ingredients on the right" loading="lazy"></figure><figure class="dev-big"><img class="shot tablet laptop" src="../img/duo-laptop.webp" width="800" height="1138" alt="An iPhone Duo stood up like a laptop: the video on top, the step below" loading="lazy"></figure></div></section>
 <section class="g" id="voice"><div class="g-words"><h2>Voice control</h2>
 <p>Tap the microphone in cook mode, or set it to listen from the start in <em>Settings › Voice control</em>. Say a command on its own, with a short pause after:</p>
 <ul>
@@ -293,7 +270,7 @@ footer .fine a { margin-right: 0; }
 <li>A translated recipe can be shared as a PDF in its language too (see below).</li>
 </ul>
 </div>
-<div class="g-pics"><figure class="dev-phone"><img class="shot" src="../img/tamil.webp" width="600" height="1304" alt="Chana Masala in Tamil, with the English name under each ingredient" loading="lazy"></figure><figure class="dev-big"><img class="shot tablet" src="../img/ipad-tamil.webp" width="1100" height="1467" alt="Weeknight Chana Masala on an iPad in Tamil: English, தமிழ் and हिन्दी tabs, English names under the Tamil ingredients, and the method in Tamil" loading="lazy"></figure></div></section>
+<div class="g-pics"><div class="device-switch" role="group" aria-label="Show pictures from"><button type="button" data-device="ipad" aria-pressed="true">iPad</button><button type="button" data-device="iphone" aria-pressed="false">iPhone</button></div><figure class="dev-phone"><img class="shot" src="../img/tamil.webp" width="600" height="1304" alt="Chana Masala in Tamil, with the English name under each ingredient" loading="lazy"></figure><figure class="dev-big"><img class="shot tablet" src="../img/ipad-tamil.webp" width="1100" height="1467" alt="Weeknight Chana Masala on an iPad in Tamil: English, தமிழ் and हिन्दी tabs, English names under the Tamil ingredients, and the method in Tamil" loading="lazy"></figure></div></section>
 <section class="g" id="share"><div class="g-words"><h2>Sharing and backup</h2>
 <ul>
 <li><strong>PDF:</strong> <em>Share</em> on a recipe makes a printable page at the servings shown, with the source as a QR code. When the recipe has been translated, <em>Share as PDF…</em> asks which language, with the one you are reading first; the headings are in that language and the amounts stay the same.</li>
@@ -315,6 +292,26 @@ footer .fine a { margin-right: 0; }
 <p>See <a href="../keys/">Getting an API key</a> for the steps, and the <a href="../privacy/">privacy policy</a> for what each one receives.</p>
 </div>
 <div class="g-pics"><figure class="dev-phone"><img class="shot" src="../img/settings.webp" width="600" height="1304" alt="Settings: Use Apple Intelligence, Without a key, Google Gemini key and Other popular models" loading="lazy"></figure></div></section>
+<script>
+(function () {
+  var main = document.querySelector('main');
+  var buttons = document.querySelectorAll('.device-switch button');
+  function show(device) {
+    main.classList.toggle('show-iphone', device === 'iphone');
+    main.classList.toggle('show-ipad', device !== 'iphone');
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.device === device)); });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('guide-device'); } catch (e) {}
+  if (saved === 'iphone') show('iphone');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      show(b.dataset.device);
+      try { localStorage.setItem('guide-device', b.dataset.device); } catch (e) {}
+    });
+  });
+})();
+</script>
 
 </main>
 <footer><a href="../guide/">Guide</a><a href="../support/">Support</a><a href="../keys/">API keys</a><a href="../privacy/">Privacy</a><a href="../credits/">Credits</a><br>
