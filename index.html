@@ -109,6 +109,11 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align:
 .g-pics .shot.laptop { max-width: 340px; }
 .g-pics .shot.page { max-width: 420px; margin: 0 auto; box-shadow: 0 4px 22px rgba(0,0,0,0.14); border-radius: 6px; }
 .g-pics figcaption { text-align: center; }
+/* The iPad | iPhone switch: stays at the top while scrolling; a section with both kinds shows only the chosen one. */
+.device-switch { position: sticky; top: 10px; z-index: 5; display: flex; width: max-content; margin: 18px auto 6px; padding: 4px; gap: 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--rule); box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+.device-switch button { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 20px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
+.device-switch button[aria-pressed="true"] { background: var(--accent); color: #FFF; }
+main.show-ipad .g.both .dev-phone, main.show-iphone .g.both .dev-big { display: none; }
 .credit { color: var(--muted); font-size: 13px; }
 .credits li { font-size: 15px; }
 footer .fine { margin-top: 10px; }
