@@ -81,6 +81,7 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align:
 .feature.wide { grid-template-columns: 1fr 520px; }
 .feature.wide.flip { grid-template-columns: 520px 1fr; }
 .duo .laptop { max-width: 380px; margin: 0 auto; }
+.duo-hint { display: none; text-align: center; font-size: 14px; margin: 6px 0 0; }
 .guide-shots .shot.tablet { max-width: 460px; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 10px; }
 .card { background: var(--card); border-radius: 16px; padding: 18px; }
@@ -88,6 +89,7 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align:
 .card p { margin: 0; font-size: 16px; }
 .cta { text-align: center; padding: 48px 0 8px; border-top: 1px solid var(--rule); }
 .cta h2 { font-family: Georgia, serif; font-size: 30px; letter-spacing: 0; text-transform: none; color: var(--ink); border: 0; margin: 0 0 12px; padding: 0; }
+.buttons.top { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 22px 0 0; }
 .cta .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 22px 0 18px; }
 .button { display: inline-block; padding: 11px 22px; border-radius: 999px; background: var(--accent); color: #FFF; text-decoration: none; font-weight: 600; }
 .button.quiet { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
@@ -109,12 +111,20 @@ footer .fine a { margin-right: 0; }
   .trio { gap: 10px; }
   .trio figure:nth-child(1), .trio figure:nth-child(3) { display: none; }
   .stage figure:nth-child(1), .stage figure:nth-child(3) { display: none; }
+  /* On a phone the big-screen pictures sit in a row to swipe through, instead of four screens of scrolling. */
+  .duo { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 8px; scrollbar-width: none; }
+  .duo::-webkit-scrollbar { display: none; }
+  .duo figure { flex: 0 0 86%; scroll-snap-align: center; margin: 0; }
+  .duo figure.laptop { flex-basis: 62%; }
+  .duo figure:last-child .shot, .duo .laptop { max-width: 100%; }
+  .duo-hint { display: block; }
   .feature.wide, .feature.wide.flip { grid-template-columns: 1fr; }
   .guide-shots { flex-wrap: wrap; }
   .guide-shots .shot.tablet { max-width: 100%; }
   .feature, .feature.flip, .feature.two { grid-template-columns: 1fr; gap: 26px; padding: 44px 0; }
   .feature.flip .words { order: 0; }
   .feature figure, .feature .pair { justify-self: center; }
+  .feature .pair.big { justify-self: stretch; }
   .pair .shot { max-width: 160px; }
   .grid { grid-template-columns: 1fr; }
   .toc { columns: 1; }
