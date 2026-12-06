@@ -97,9 +97,18 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align:
 .wide-shot .words h2 { font-family: Georgia, serif; font-size: 30px; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--ink); border: 0; margin: 0 0 12px; padding: 0; }
 .toc { columns: 2; padding-left: 20px; }
 
-/* Guide: a screenshot or clip after each section's words. */
+/* Guide: each section's words, then its pictures: an iPhone pair side by side, an iPad or a Duo across the column. */
 .guide-shots { display: flex; justify-content: center; gap: 16px; margin: 18px 0 8px; }
 .guide-shots .shot { max-width: 240px; }
+.g { padding: 6px 0 10px; }
+.g-pics { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 18px 16px; margin: 18px 0 8px; }
+.g-pics figure { min-width: 0; }
+.g-pics .shot { max-width: 240px; }
+.g-pics figure:has(.tablet) { flex: 1 1 100%; }
+.g-pics .shot.tablet { max-width: 520px; margin: 0 auto; }
+.g-pics .shot.laptop { max-width: 340px; }
+.g-pics .shot.page { max-width: 420px; margin: 0 auto; box-shadow: 0 4px 22px rgba(0,0,0,0.14); border-radius: 6px; }
+.g-pics figcaption { text-align: center; }
 .credit { color: var(--muted); font-size: 13px; }
 .credits li { font-size: 15px; }
 footer .fine { margin-top: 10px; }
@@ -136,12 +145,28 @@ footer .fine a { margin-right: 0; }
   .duo .laptop { max-width: 340px; }
   .grid { gap: 20px; }
   .card { padding: 24px; }
+  /* The guide on a desktop: the words on the left and the section's pictures beside them, the contents as a row. */
+  main.guide { max-width: 1240px; }
+  main.guide .toc { columns: auto; display: flex; flex-wrap: wrap; gap: 8px 10px; list-style: none; padding: 0; margin: 18px 0 8px; }
+  main.guide .toc li a { display: inline-block; padding: 6px 14px; border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; font-size: 15px; }
+  main.guide h1 { font-size: 46px; }
+  main.guide .updated { font-size: 18px; }
+  .g { display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 64px; align-items: start; padding: 52px 0; border-top: 1px solid var(--rule); }
+  .g-words { font-size: 18px; }
+  .g h2 { margin-top: 0; }
+  .g-pics { margin: 0; }
+  .g-pics .shot { max-width: 260px; }
+  .g-pics .shot.tablet { max-width: 560px; }
+  .g-pics .shot.laptop { max-width: 380px; }
+  .g-pics .shot.page { max-width: 460px; }
 }
 @media (max-width: 760px) {
   .brief { display: block; }
   .long { display: none; }
   nav a.home { flex-basis: 100%; }
   .guide-shots .shot { max-width: 160px; }
+  .g-pics .shot { max-width: 160px; }
+  .g-pics .shot.tablet, .g-pics .shot.page { max-width: 100%; }
   .hero h1 { font-size: 38px; }
   .trio { gap: 10px; }
   .trio figure:nth-child(1), .trio figure:nth-child(3) { display: none; }
