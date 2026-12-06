@@ -70,6 +70,18 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align:
 .wide-shot .shot { max-width: 760px; margin: 0 auto; }
 .duo { display: grid; gap: 34px; }
 .duo figure:last-child .shot { max-width: 520px; }
+.stage { display: flex; justify-content: center; align-items: flex-end; gap: 22px; margin: 34px 0 10px; }
+.stage .shot { max-width: 230px; }
+.stage figure { min-width: 0; }
+.stage figure:nth-child(2) { flex: 0 1 520px; }
+.pair.big figure, .feature.wide > * { min-width: 0; }
+.stage figure:nth-child(2) .shot { max-width: 520px; border-radius: 26px; }
+.pair.big figure:first-child { flex: 2.2; }
+.pair.big .shot.tablet { max-width: 100%; }
+.feature.wide { grid-template-columns: 1fr 520px; }
+.feature.wide.flip { grid-template-columns: 520px 1fr; }
+.duo .laptop { max-width: 380px; margin: 0 auto; }
+.guide-shots .shot.tablet { max-width: 460px; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 10px; }
 .card { background: var(--card); border-radius: 16px; padding: 18px; }
 .card h3 { margin-top: 0; font-size: 19px; }
@@ -96,6 +108,10 @@ footer .fine a { margin-right: 0; }
   .hero h1 { font-size: 38px; }
   .trio { gap: 10px; }
   .trio figure:nth-child(1), .trio figure:nth-child(3) { display: none; }
+  .stage figure:nth-child(1), .stage figure:nth-child(3) { display: none; }
+  .feature.wide, .feature.wide.flip { grid-template-columns: 1fr; }
+  .guide-shots { flex-wrap: wrap; }
+  .guide-shots .shot.tablet { max-width: 100%; }
   .feature, .feature.flip, .feature.two { grid-template-columns: 1fr; gap: 26px; padding: 44px 0; }
   .feature.flip .words { order: 0; }
   .feature figure, .feature .pair { justify-self: center; }
@@ -140,6 +156,6 @@ footer .fine a { margin-right: 0; }
 </main>
 <footer><a href="../guide/">Guide</a><a href="../support/">Support</a><a href="../keys/">API keys</a><a href="../privacy/">Privacy</a><a href="../credits/">Credits</a><br>
 Nalapakam has no accounts, ads or tracking. Your recipes stay on your devices and in your own iCloud.
-<div class="fine">© 2026 Nalapakam. Food photos in the screenshots are public domain or CC0; the cooking video is by <a href="https://www.youtube.com/watch?v=L1DXRGgBDr4">Piping Pot Curry</a> (CC BY). <a href="../credits/">Credits</a>.</div></footer>
+<div class="fine">© 2026 Nalapakam. Food photos in the screenshots are public domain or CC0; the cooking videos are by <a href="https://www.youtube.com/watch?v=L1DXRGgBDr4">Piping Pot Curry</a> (CC BY) and <a href="https://www.youtube.com/watch?v=FaDiUr99NCg">Bhusanur.cooking</a> (CC BY). <a href="../credits/">Credits</a>.</div></footer>
 </body>
 </html>

@@ -70,6 +70,18 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align:
 .wide-shot .shot { max-width: 760px; margin: 0 auto; }
 .duo { display: grid; gap: 34px; }
 .duo figure:last-child .shot { max-width: 520px; }
+.stage { display: flex; justify-content: center; align-items: flex-end; gap: 22px; margin: 34px 0 10px; }
+.stage .shot { max-width: 230px; }
+.stage figure { min-width: 0; }
+.stage figure:nth-child(2) { flex: 0 1 520px; }
+.pair.big figure, .feature.wide > * { min-width: 0; }
+.stage figure:nth-child(2) .shot { max-width: 520px; border-radius: 26px; }
+.pair.big figure:first-child { flex: 2.2; }
+.pair.big .shot.tablet { max-width: 100%; }
+.feature.wide { grid-template-columns: 1fr 520px; }
+.feature.wide.flip { grid-template-columns: 520px 1fr; }
+.duo .laptop { max-width: 380px; margin: 0 auto; }
+.guide-shots .shot.tablet { max-width: 460px; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 10px; }
 .card { background: var(--card); border-radius: 16px; padding: 18px; }
 .card h3 { margin-top: 0; font-size: 19px; }
@@ -96,6 +108,10 @@ footer .fine a { margin-right: 0; }
   .hero h1 { font-size: 38px; }
   .trio { gap: 10px; }
   .trio figure:nth-child(1), .trio figure:nth-child(3) { display: none; }
+  .stage figure:nth-child(1), .stage figure:nth-child(3) { display: none; }
+  .feature.wide, .feature.wide.flip { grid-template-columns: 1fr; }
+  .guide-shots { flex-wrap: wrap; }
+  .guide-shots .shot.tablet { max-width: 100%; }
   .feature, .feature.flip, .feature.two { grid-template-columns: 1fr; gap: 26px; padding: 44px 0; }
   .feature.flip .words { order: 0; }
   .feature figure, .feature .pair { justify-self: center; }
@@ -113,10 +129,10 @@ footer .fine a { margin-right: 0; }
 <h1>Nalapakam</h1>
 <p class="lede">Your family’s recipes, the ones you saved from videos, and the ones scribbled on paper, together in one book that cooks with you.</p>
 <p class="meaning"><em>Nalapakam</em> is what South Indian homes call a meal cooked so well it could be King Nala’s, the cook of the old stories.</p>
-<div class="trio">
-<figure><img class="shot" src="img/recipe.webp" width="600" height="1304" alt="A recipe for Palak Paneer with servings, ingredients and a Shop for this button" loading="lazy"></figure>
-<figure><img class="shot" src="img/library.webp" width="600" height="1304" alt="The Recipes tab: a grid of recipes with coloured covers, a search bar and tags" loading="lazy"></figure>
-<figure><img class="shot" src="img/cook.webp" width="600" height="1304" alt="Cook mode: one step in large type, a two-minute timer and next and back buttons" loading="lazy"></figure>
+<div class="stage">
+<figure><img class="shot" src="img/recipe.webp" width="600" height="1304" alt="A recipe for Palak Paneer on an iPhone with servings, ingredients and a Shop for this button" loading="lazy"></figure>
+<figure><video class="shot tablet" src="img/ipad-cook-video.mp4" poster="img/ipad-cook-poster.webp" width="1100" height="1466" autoplay muted loop playsinline preload="metadata" aria-label="Cook mode on an iPad: the YouTube video across the top jumps to each step as the cook moves from step 1 to step 4, with the step and its ingredients below"></video></figure>
+<figure><img class="shot tablet" src="img/duo-laptop.webp" width="800" height="1138" alt="An iPhone Duo stood up like a laptop: the cooking video fills the upper screen, the step and its 10-minute timer the lower one" loading="lazy"></figure>
 </div>
 <ul class="pills"><li>Optimized for iPhone Duo</li><li>iPhone and iPad</li><li>No account</li><li>Works without an API key</li><li>No ads or tracking</li><li>Six Indian and world languages</li></ul>
 </section>
@@ -138,7 +154,7 @@ footer .fine a { margin-right: 0; }
 <figure><img class="shot" src="img/add.webp" width="600" height="1304" alt="The Add tab with paste, photo, link and video file sections" loading="lazy"></figure>
 </section>
 
-<section class="feature flip">
+<section class="feature flip wide">
 <div class="words">
 <p class="kicker">Read</p>
 <h2>Scaled to <em>your</em> table</h2>
@@ -150,7 +166,10 @@ footer .fine a { margin-right: 0; }
 <li>Calories, protein, carbs, fat, fibre, sugar and sodium per serving, estimated from the ingredients.</li>
 </ul>
 </div>
-<figure><img class="shot" src="img/method.webp" width="600" height="1304" alt="The method of Palak Paneer: numbered steps, each with a timer chip such as 2 min or 8 min" loading="lazy"></figure>
+<div class="pair big">
+<figure><img class="shot tablet" src="img/ipad-library.webp" width="1100" height="1467" alt="An iPad with the recipe list on the left and Paneer Butter Masala open beside it" loading="lazy"></figure>
+<figure><img class="shot" src="img/method.webp" width="600" height="1304" alt="The method of Palak Paneer on an iPhone: numbered steps, each with a timer chip such as 2 min or 8 min" loading="lazy"></figure>
+</div>
 </section>
 
 <section class="feature two">
@@ -170,7 +189,7 @@ footer .fine a { margin-right: 0; }
 </div>
 </section>
 
-<section class="feature flip">
+<section class="feature flip wide">
 <div class="words">
 <p class="kicker">Plan</p>
 <h2>A week of <em>meals</em></h2>
@@ -181,21 +200,27 @@ footer .fine a { margin-right: 0; }
 <li>Reminders are made on your iPhone and work offline.</li>
 </ul>
 </div>
-<figure><img class="shot" src="img/plan.webp" width="600" height="1304" alt="The Plan tab: today, tomorrow and Monday with recipes on breakfast, lunch and dinner" loading="lazy"></figure>
+<div class="pair big">
+<figure><img class="shot tablet" src="img/ipad-plan.webp" width="1100" height="1467" alt="The Plan tab on an iPad: the week on the left, the chosen dinner open beside it" loading="lazy"></figure>
+<figure><img class="shot" src="img/plan.webp" width="600" height="1304" alt="The Plan tab on an iPhone: today, tomorrow and Monday with recipes on breakfast, lunch and dinner" loading="lazy"></figure>
+</div>
 </section>
 
-<section class="feature">
+<section class="feature wide">
 <div class="words">
 <p class="kicker">Cook</p>
 <h2>One step at a <em>time</em></h2>
 <p>Cook mode shows one step in large type, keeps the screen awake and lights the stove when you start.</p>
 <ul>
 <li>Timers that ring even when you leave the app.</li>
-<li>The source video above the step, jumping to the moment the cook shows it, so you can watch how it is done.</li>
+<li>The source video above the step, jumping to the moment the cook shows it, so you can watch how it is done. On an iPad it runs the full width of the screen.</li>
 <li>Hands covered in dough? Say <kbd>next</kbd>, <kbd>back</kbd>, <kbd>read it</kbd>, <kbd>start timer</kbd>, <kbd>pause</kbd> or <kbd>play</kbd>. Listening happens on your iPhone; nothing is recorded or sent.</li>
 </ul>
 </div>
-<figure><video class="shot" src="img/cook-video.mp4" poster="img/cook-poster.webp" width="600" height="1304" autoplay muted loop playsinline preload="metadata" aria-label="Cook mode moving from step 1 to step 3 while the YouTube video above jumps to the moment each step is shown"></video><figcaption>Video by <a href="https://www.youtube.com/watch?v=L1DXRGgBDr4">Piping Pot Curry</a> (CC BY)</figcaption></figure>
+<div class="pair big">
+<figure><video class="shot tablet" src="img/ipad-cook-video.mp4" poster="img/ipad-cook-poster.webp" width="1100" height="1466" autoplay muted loop playsinline preload="metadata" aria-label="Cook mode on an iPad: the video across the top jumps to each step"></video></figure>
+<figure><video class="shot" src="img/cook-video.mp4" poster="img/cook-poster.webp" width="600" height="1304" autoplay muted loop playsinline preload="metadata" aria-label="Cook mode on an iPhone moving from step 1 to step 3 while the YouTube video above jumps to the moment each step is shown"></video></figure>
+</div>
 </section>
 
 <section class="feature flip">
@@ -216,12 +241,13 @@ footer .fine a { margin-right: 0; }
 <div class="words">
 <p class="kicker">Optimized for iPhone Duo</p>
 <h2>Like an <em>open</em> cookbook</h2>
-<p>Nalapakam is made for iPhone Duo. Open it out and a recipe spreads across two pages: the picture and ingredients on the left, the method on the right. In cook mode the video plays on one side, jumping to each step, while the step and its ingredients sit on the other. Fold it shut and it is a phone again. An iPad gets the same open book.</p>
+<p>Nalapakam is made for iPhone Duo. Open it out and a recipe spreads across two pages: the picture and ingredients on the left, the method on the right. In cook mode the video plays on one side, jumping to each step, while the step and its ingredients sit on the other. Stand it up like a laptop and the video fills the top screen while the step waits on the bottom one. Fold it shut and it is a phone again. An iPad gets the same open book.</p>
 </div>
 <div class="duo">
-<figure><img class="shot tablet" src="img/duo-recipe.webp" width="1100" height="774" alt="An open iPhone Duo showing Palak Paneer across two pages: photo and ingredients left, method right" loading="lazy"><figcaption>An open iPhone Duo: the recipe as a two-page spread.</figcaption></figure>
-<figure><img class="shot tablet" src="img/duo-cook.webp" width="1100" height="774" alt="Cook mode on an open iPhone Duo: the cooking video on the left, step 3 of 8 and its ingredients on the right" loading="lazy"><figcaption>Cook mode: the video follows the steps.</figcaption></figure>
-<figure><img class="shot tablet" src="img/ipad.webp" width="1100" height="1428" alt="An iPad showing a recipe across two pages: picture and ingredients left, method and source right" loading="lazy"><figcaption>And on an iPad.</figcaption></figure>
+<figure><img class="shot tablet" src="img/duo-recipe.webp" width="1100" height="774" alt="An open iPhone Duo showing Paneer Butter Masala across two pages: photo and ingredients left, method right" loading="lazy"><figcaption>An open iPhone Duo: the recipe as a two-page spread.</figcaption></figure>
+<figure><img class="shot tablet" src="img/duo-cook.webp" width="1100" height="774" alt="Cook mode on an open iPhone Duo: the cooking video on the left, step 3 of 10 with its timer and ingredients on the right" loading="lazy"><figcaption>Cook mode: the video follows the steps.</figcaption></figure>
+<figure class="laptop"><img class="shot tablet" src="img/duo-laptop.webp" width="800" height="1138" alt="An iPhone Duo stood up like a laptop: the video on the upper screen, the step and its timer on the lower one" loading="lazy"><figcaption>Stood up like a laptop: the video on top, the step below.</figcaption></figure>
+<figure><img class="shot tablet" src="img/ipad.webp" width="1100" height="1467" alt="An iPad showing a recipe across two pages: picture and ingredients left, method and source right" loading="lazy"><figcaption>And on an iPad.</figcaption></figure>
 </div>
 </section>
 
@@ -258,6 +284,6 @@ footer .fine a { margin-right: 0; }
 </main>
 <footer><a href="guide/">Guide</a><a href="support/">Support</a><a href="keys/">API keys</a><a href="privacy/">Privacy</a><a href="credits/">Credits</a><br>
 Nalapakam has no accounts, ads or tracking. Your recipes stay on your devices and in your own iCloud.
-<div class="fine">© 2026 Nalapakam. Food photos in the screenshots are public domain or CC0; the cooking video is by <a href="https://www.youtube.com/watch?v=L1DXRGgBDr4">Piping Pot Curry</a> (CC BY). <a href="credits/">Credits</a>.</div></footer>
+<div class="fine">© 2026 Nalapakam. Food photos in the screenshots are public domain or CC0; the cooking videos are by <a href="https://www.youtube.com/watch?v=L1DXRGgBDr4">Piping Pot Curry</a> (CC BY) and <a href="https://www.youtube.com/watch?v=FaDiUr99NCg">Bhusanur.cooking</a> (CC BY). <a href="credits/">Credits</a>.</div></footer>
 </body>
 </html>

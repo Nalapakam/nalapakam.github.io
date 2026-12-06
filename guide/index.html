@@ -70,6 +70,18 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align:
 .wide-shot .shot { max-width: 760px; margin: 0 auto; }
 .duo { display: grid; gap: 34px; }
 .duo figure:last-child .shot { max-width: 520px; }
+.stage { display: flex; justify-content: center; align-items: flex-end; gap: 22px; margin: 34px 0 10px; }
+.stage .shot { max-width: 230px; }
+.stage figure { min-width: 0; }
+.stage figure:nth-child(2) { flex: 0 1 520px; }
+.pair.big figure, .feature.wide > * { min-width: 0; }
+.stage figure:nth-child(2) .shot { max-width: 520px; border-radius: 26px; }
+.pair.big figure:first-child { flex: 2.2; }
+.pair.big .shot.tablet { max-width: 100%; }
+.feature.wide { grid-template-columns: 1fr 520px; }
+.feature.wide.flip { grid-template-columns: 520px 1fr; }
+.duo .laptop { max-width: 380px; margin: 0 auto; }
+.guide-shots .shot.tablet { max-width: 460px; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 10px; }
 .card { background: var(--card); border-radius: 16px; padding: 18px; }
 .card h3 { margin-top: 0; font-size: 19px; }
@@ -96,6 +108,10 @@ footer .fine a { margin-right: 0; }
   .hero h1 { font-size: 38px; }
   .trio { gap: 10px; }
   .trio figure:nth-child(1), .trio figure:nth-child(3) { display: none; }
+  .stage figure:nth-child(1), .stage figure:nth-child(3) { display: none; }
+  .feature.wide, .feature.wide.flip { grid-template-columns: 1fr; }
+  .guide-shots { flex-wrap: wrap; }
+  .guide-shots .shot.tablet { max-width: 100%; }
   .feature, .feature.flip, .feature.two { grid-template-columns: 1fr; gap: 26px; padding: 44px 0; }
   .feature.flip .words { order: 0; }
   .feature figure, .feature .pair { justify-self: center; }
@@ -148,6 +164,8 @@ footer .fine a { margin-right: 0; }
 <li><strong>Buttons at the bottom.</strong> <em>Share</em> (PDF, file, link, edit or delete), <em>Plan</em> (put it on a day) and <em>Cook</em>.</li>
 </ul>
 <div class="guide-shots"><figure><img class="shot" src="../img/recipe.webp" width="600" height="1304" alt="A recipe page: photo, servings, ingredients and Shop for this" loading="lazy"></figure><figure><img class="shot" src="../img/method.webp" width="600" height="1304" alt="The method: numbered steps with timer chips" loading="lazy"></figure></div>
+<p>On an iPad, or an iPhone Duo opened out, the recipe list stays on the left and the recipe you pick opens beside it, as a two-page spread.</p>
+<div class="guide-shots"><figure><img class="shot tablet" src="../img/ipad-library.webp" width="1100" height="1467" alt="An iPad with the recipe list on the left and Paneer Butter Masala open beside it" loading="lazy"></figure></div>
 
 <h2 id="shopping">Shopping</h2>
 <p>On a recipe, tap <strong>Shop for this</strong> beside the Ingredients heading. Circles appear; tick what you need (or <em>All</em>), then tap <em>Add 2 to Shopping</em>. Lines already on your list start ticked, so unticking one takes it off. Tap <em>✕ Shopping</em> or <em>Cancel</em> to leave without changes.</p>
@@ -158,11 +176,14 @@ footer .fine a { margin-right: 0; }
 <h2 id="plan">Planning meals</h2>
 <p>On the <strong>Plan</strong> tab, tap + on a breakfast, lunch or dinner to choose a recipe, or use <em>Plan</em> on a recipe’s page. Hold a planned meal and drag it to move it. The cart at the top adds everything planned to Shopping.</p>
 <p>Nalapakam reminds you to start cooking the recipe’s own time before the meal, and the evening before when a recipe needs soaking or marinating. Set your meal times, or turn reminders off, in <em>Settings › Meal plan</em>.</p>
-<div class="guide-shots"><figure><img class="shot" src="../img/plan.webp" width="600" height="1304" alt="The Plan tab with recipes on breakfast, lunch and dinner" loading="lazy"></figure></div>
+<div class="guide-shots"><figure><img class="shot" src="../img/plan.webp" width="600" height="1304" alt="The Plan tab with recipes on breakfast, lunch and dinner" loading="lazy"></figure><figure><img class="shot tablet" src="../img/ipad-plan.webp" width="1100" height="1467" alt="The Plan tab on an iPad, with the chosen dinner open beside the week" loading="lazy"></figure></div>
 
 <h2 id="cook">Cook mode</h2>
 <p>Tap <strong>Cook</strong>. One step fills the screen; the big arrow buttons go forward and back, and the list button shows every step. Timer chips start a countdown that rings even if you switch apps. If the recipe came from a video, the play button shows it above the step and jumps to the right moment each time you move on.</p>
 <div class="guide-shots"><figure><video class="shot" src="../img/cook-video.mp4" poster="../img/cook-poster.webp" width="600" height="1304" autoplay muted loop playsinline preload="metadata" aria-label="Cook mode moving through the steps while the video jumps to each one"></video><figcaption>Video by <a href="https://www.youtube.com/watch?v=L1DXRGgBDr4">Piping Pot Curry</a> (CC BY)</figcaption></figure></div>
+<p>On an iPad held upright the video runs across the top of the screen with the step and its ingredients below. On an iPad on its side, or an iPhone Duo opened out, the video sits beside the step; drag the handle between them to give either more room. Stand the Duo up like a laptop and the video fills the top screen.</p>
+<div class="guide-shots"><figure><video class="shot tablet" src="../img/ipad-cook-video.mp4" poster="../img/ipad-cook-poster.webp" width="1100" height="1466" autoplay muted loop playsinline preload="metadata" aria-label="Cook mode on an iPad: the video across the top jumps to each step"></video><figcaption>Video by <a href="https://www.youtube.com/watch?v=FaDiUr99NCg">Bhusanur.cooking</a> (CC BY)</figcaption></figure></div>
+<div class="guide-shots"><figure><img class="shot tablet" src="../img/duo-cook.webp" width="1100" height="774" alt="Cook mode on an open iPhone Duo: the video on the left, the step, its timer and ingredients on the right" loading="lazy"></figure><figure><img class="shot tablet" src="../img/duo-laptop.webp" width="800" height="1138" alt="An iPhone Duo stood up like a laptop: the video on top, the step below" loading="lazy"></figure></div>
 
 <h2 id="voice">Voice control</h2>
 <p>Tap the microphone in cook mode, or set it to listen from the start in <em>Settings › Voice control</em>. Say a command on its own, with a short pause after:</p>
@@ -210,6 +231,6 @@ footer .fine a { margin-right: 0; }
 </main>
 <footer><a href="../guide/">Guide</a><a href="../support/">Support</a><a href="../keys/">API keys</a><a href="../privacy/">Privacy</a><a href="../credits/">Credits</a><br>
 Nalapakam has no accounts, ads or tracking. Your recipes stay on your devices and in your own iCloud.
-<div class="fine">© 2026 Nalapakam. Food photos in the screenshots are public domain or CC0; the cooking video is by <a href="https://www.youtube.com/watch?v=L1DXRGgBDr4">Piping Pot Curry</a> (CC BY). <a href="../credits/">Credits</a>.</div></footer>
+<div class="fine">© 2026 Nalapakam. Food photos in the screenshots are public domain or CC0; the cooking videos are by <a href="https://www.youtube.com/watch?v=L1DXRGgBDr4">Piping Pot Curry</a> (CC BY) and <a href="https://www.youtube.com/watch?v=FaDiUr99NCg">Bhusanur.cooking</a> (CC BY). <a href="../credits/">Credits</a>.</div></footer>
 </body>
 </html>
