@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nalapakam: a recipe book that cooks with you</title>
-<meta name="description" content="Nalapakam is a recipe book for iPhone and iPad. It reads recipes from notes, photos, web pages and cooking videos, scales them, plans the week, shops for it and cooks with you step by step.">
+<meta name="description" content="Nalapakam is a recipe book for iPhone and iPad, optimized for iPhone Duo. It reads recipes from notes, photos, web pages and cooking videos, scales them, plans the week, shops for it and cooks with you step by step.">
 <meta property="og:title" content="Nalapakam: a recipe book that cooks with you">
-<meta property="og:description" content="Nalapakam is a recipe book for iPhone and iPad. It reads recipes from notes, photos, web pages and cooking videos, scales them, plans the week, shops for it and cooks with you step by step.">
+<meta property="og:description" content="Nalapakam is a recipe book for iPhone and iPad, optimized for iPhone Duo. It reads recipes from notes, photos, web pages and cooking videos, scales them, plans the week, shops for it and cooks with you step by step.">
 <meta property="og:image" content="https://nalapakam.github.io/img/library.webp">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="img/icon.png">
@@ -68,6 +68,8 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align:
 .wide-shot { padding: 56px 0; border-top: 1px solid var(--rule); }
 .wide-shot .words { max-width: 640px; margin: 0 auto 26px; text-align: center; }
 .wide-shot .shot { max-width: 760px; margin: 0 auto; }
+.duo { display: grid; gap: 34px; }
+.duo figure:last-child .shot { max-width: 520px; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 10px; }
 .card { background: var(--card); border-radius: 16px; padding: 18px; }
 .card h3 { margin-top: 0; font-size: 19px; }
@@ -116,7 +118,7 @@ footer .fine a { margin-right: 0; }
 <figure><img class="shot" src="img/library.webp" width="600" height="1304" alt="The Recipes tab: a grid of recipes with coloured covers, a search bar and tags" loading="lazy"></figure>
 <figure><img class="shot" src="img/cook.webp" width="600" height="1304" alt="Cook mode: one step in large type, a two-minute timer and next and back buttons" loading="lazy"></figure>
 </div>
-<ul class="pills"><li>iPhone and iPad</li><li>No account</li><li>Works without an API key</li><li>No ads or tracking</li><li>Six Indian and world languages</li></ul>
+<ul class="pills"><li>Optimized for iPhone Duo</li><li>iPhone and iPad</li><li>No account</li><li>Works without an API key</li><li>No ads or tracking</li><li>Six Indian and world languages</li></ul>
 </section>
 
 <section class="feature">
@@ -212,11 +214,15 @@ footer .fine a { margin-right: 0; }
 
 <section class="wide-shot">
 <div class="words">
-<p class="kicker">iPad and foldables</p>
+<p class="kicker">Optimized for iPhone Duo</p>
 <h2>Like an <em>open</em> cookbook</h2>
-<p>On an iPad, or an iPhone that opens out, a recipe spreads across two pages: ingredients on the left, method on the right. Cook mode puts the video on one side and the step on the other.</p>
+<p>Nalapakam is made for iPhone Duo. Open it out and a recipe spreads across two pages: the picture and ingredients on the left, the method on the right. In cook mode the video plays on one side, jumping to each step, while the step and its ingredients sit on the other. Fold it shut and it is a phone again. An iPad gets the same open book.</p>
 </div>
-<figure><img class="shot tablet" src="img/ipad.webp" width="1100" height="1428" alt="An iPad showing a recipe across two pages: picture and ingredients left, method and source right" loading="lazy"></figure>
+<div class="duo">
+<figure><img class="shot tablet" src="img/duo-recipe.webp" width="1100" height="774" alt="An open iPhone Duo showing Palak Paneer across two pages: photo and ingredients left, method right" loading="lazy"><figcaption>An open iPhone Duo: the recipe as a two-page spread.</figcaption></figure>
+<figure><img class="shot tablet" src="img/duo-cook.webp" width="1100" height="774" alt="Cook mode on an open iPhone Duo: the cooking video on the left, step 3 of 8 and its ingredients on the right" loading="lazy"><figcaption>Cook mode: the video follows the steps.</figcaption></figure>
+<figure><img class="shot tablet" src="img/ipad.webp" width="1100" height="1428" alt="An iPad showing a recipe across two pages: picture and ingredients left, method and source right" loading="lazy"><figcaption>And on an iPad.</figcaption></figure>
+</div>
 </section>
 
 <section class="wide-shot">
