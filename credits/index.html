@@ -104,7 +104,42 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align:
 .credits li { font-size: 15px; }
 footer .fine { margin-top: 10px; }
 footer .fine a { margin-right: 0; }
+/* The home page says each thing twice: in full for a big screen, in one-line points for a phone. */
+.brief { display: none; }
+.brief ul { list-style: none; padding: 0; }
+.brief li { position: relative; padding-left: 20px; margin-bottom: 8px; }
+.brief li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+/* A desktop: a wider page with bigger pictures, and the Duo pictures two by two. */
+@media (min-width: 1100px) {
+  main.wide { max-width: 1240px; }
+  footer { max-width: 1240px; }
+  .hero h1 { font-size: 60px; }
+  .hero .lede { font-size: 22px; max-width: 680px; }
+  .stage { gap: 32px; }
+  .stage .shot { max-width: 280px; }
+  .stage figure:nth-child(2) { flex-basis: 660px; }
+  .stage figure:nth-child(2) .shot { max-width: 660px; }
+  .feature { grid-template-columns: 1fr 300px; gap: 80px; padding: 84px 0; }
+  .feature.flip { grid-template-columns: 300px 1fr; }
+  .feature.two { grid-template-columns: 1fr 520px; }
+  .feature.wide { grid-template-columns: 1fr 680px; }
+  .feature.wide.flip { grid-template-columns: 680px 1fr; }
+  .feature .shot { max-width: 300px; }
+  .feature .shot.tablet { max-width: 100%; }
+  .pair .shot { max-width: 250px; }
+  .feature h2, .wide-shot .words h2, .cta h2 { font-size: 40px; }
+  .feature .words, .wide-shot .words { font-size: 18px; }
+  .wide-shot { padding: 84px 0; }
+  .wide-shot .words { max-width: 760px; }
+  .duo { grid-template-columns: 1fr 1fr; gap: 40px 32px; align-items: end; }
+  .duo figure:last-child .shot { max-width: 400px; margin: 0 auto; }
+  .duo .laptop { max-width: 340px; }
+  .grid { gap: 20px; }
+  .card { padding: 24px; }
+}
 @media (max-width: 760px) {
+  .brief { display: block; }
+  .long { display: none; }
   nav a.home { flex-basis: 100%; }
   .guide-shots .shot { max-width: 160px; }
   .hero h1 { font-size: 38px; }

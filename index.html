@@ -104,7 +104,42 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align:
 .credits li { font-size: 15px; }
 footer .fine { margin-top: 10px; }
 footer .fine a { margin-right: 0; }
+/* The home page says each thing twice: in full for a big screen, in one-line points for a phone. */
+.brief { display: none; }
+.brief ul { list-style: none; padding: 0; }
+.brief li { position: relative; padding-left: 20px; margin-bottom: 8px; }
+.brief li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+/* A desktop: a wider page with bigger pictures, and the Duo pictures two by two. */
+@media (min-width: 1100px) {
+  main.wide { max-width: 1240px; }
+  footer { max-width: 1240px; }
+  .hero h1 { font-size: 60px; }
+  .hero .lede { font-size: 22px; max-width: 680px; }
+  .stage { gap: 32px; }
+  .stage .shot { max-width: 280px; }
+  .stage figure:nth-child(2) { flex-basis: 660px; }
+  .stage figure:nth-child(2) .shot { max-width: 660px; }
+  .feature { grid-template-columns: 1fr 300px; gap: 80px; padding: 84px 0; }
+  .feature.flip { grid-template-columns: 300px 1fr; }
+  .feature.two { grid-template-columns: 1fr 520px; }
+  .feature.wide { grid-template-columns: 1fr 680px; }
+  .feature.wide.flip { grid-template-columns: 680px 1fr; }
+  .feature .shot { max-width: 300px; }
+  .feature .shot.tablet { max-width: 100%; }
+  .pair .shot { max-width: 250px; }
+  .feature h2, .wide-shot .words h2, .cta h2 { font-size: 40px; }
+  .feature .words, .wide-shot .words { font-size: 18px; }
+  .wide-shot { padding: 84px 0; }
+  .wide-shot .words { max-width: 760px; }
+  .duo { grid-template-columns: 1fr 1fr; gap: 40px 32px; align-items: end; }
+  .duo figure:last-child .shot { max-width: 400px; margin: 0 auto; }
+  .duo .laptop { max-width: 340px; }
+  .grid { gap: 20px; }
+  .card { padding: 24px; }
+}
 @media (max-width: 760px) {
+  .brief { display: block; }
+  .long { display: none; }
   nav a.home { flex-basis: 100%; }
   .guide-shots .shot { max-width: 160px; }
   .hero h1 { font-size: 38px; }
@@ -152,6 +187,18 @@ footer .fine a { margin-right: 0; }
 <div class="words">
 <p class="kicker">Add</p>
 <h2>Any recipe, <em>from anywhere</em></h2>
+<div class="brief">
+<p>Paste it, photograph it or share it. Nalapakam turns it into ingredients and steps.</p>
+<ul>
+<li><strong>Text</strong> from a message or a note</li>
+<li><strong>Photos</strong> of handwritten cards and cookbook pages</li>
+<li><strong>Links</strong> from YouTube, blogs, Instagram and Facebook</li>
+<li><strong>Reels</strong> and other video files</li>
+<li><strong>Google Keep</strong>, many recipes at once</li>
+</ul>
+<p>You check every recipe on Review before it is saved.</p>
+</div>
+<div class="long">
 <p>Paste it, photograph it, or share it. Nalapakam reads the recipe out of whatever you give it and lays it out as ingredients and steps.</p>
 <ul>
 <li><strong>Text</strong> from a message, a note or an email.</li>
@@ -162,6 +209,7 @@ footer .fine a { margin-right: 0; }
 </ul>
 <p>Everything lands on a <strong>Review</strong> screen first, with doubtful amounts marked, so nothing is saved until you have checked it.</p>
 </div>
+</div>
 <figure><img class="shot" src="img/add.webp" width="600" height="1304" alt="The Add tab with paste, photo, link and video file sections" loading="lazy"></figure>
 </section>
 
@@ -169,6 +217,16 @@ footer .fine a { margin-right: 0; }
 <div class="words">
 <p class="kicker">Read</p>
 <h2>Scaled to <em>your</em> table</h2>
+<div class="brief">
+<p>A clean page for every recipe.</p>
+<ul>
+<li>Change the servings or tap ×½ or ×2, and every amount follows</li>
+<li>A timer on every step that needs one</li>
+<li>Your photo, the source video and your notes</li>
+<li>Nutrition per serving</li>
+</ul>
+</div>
+<div class="long">
 <p>Each recipe has a clean page: the ingredients in one column with their amounts lined up, then the method with a timer on every step that mentions one.</p>
 <ul>
 <li>Change the servings, or tap ×½ or ×2, and every amount follows, in sensible units.</li>
@@ -176,6 +234,7 @@ footer .fine a { margin-right: 0; }
 <li>Your own photo on top, the source video or page underneath, and notes at the end.</li>
 <li>Calories, protein, carbs, fat, fibre, sugar and sodium per serving, estimated from the ingredients.</li>
 </ul>
+</div>
 </div>
 <div class="pair big">
 <figure><img class="shot tablet" src="img/ipad-library.webp" width="1100" height="1467" alt="An iPad with the recipe list on the left and Paneer Butter Masala open beside it" loading="lazy"></figure>
@@ -187,12 +246,22 @@ footer .fine a { margin-right: 0; }
 <div class="words">
 <p class="kicker">Shop</p>
 <h2>Shop for <em>this</em></h2>
+<div class="brief">
+<p>Tick what you are out of, and one tap puts it on the list.</p>
+<ul>
+<li>Each item says which recipe it is for</li>
+<li>Add the whole week’s plan at once</li>
+<li>Share the list through Apple Reminders</li>
+</ul>
+</div>
+<div class="long">
 <p>Tap <strong>Shop for this</strong> beside the ingredients and tick what you are out of. One button adds them to your shopping list, labelled with the recipe each came from.</p>
 <ul>
 <li>Lines already on the list show a small cart, and a long press adds or removes a single one.</li>
 <li>On the Plan tab, the cart button adds everything planned for the week.</li>
 <li>Send the list to Apple Reminders to share it with the family.</li>
 </ul>
+</div>
 </div>
 <div class="pair">
 <figure><img class="shot" src="img/shop-mode.webp" width="600" height="1304" alt="Shopping mode on a recipe: ticked ingredients and an Add 2 to Shopping button" loading="lazy"></figure>
@@ -204,12 +273,22 @@ footer .fine a { margin-right: 0; }
 <div class="words">
 <p class="kicker">Plan</p>
 <h2>A week of <em>meals</em></h2>
+<div class="brief">
+<p>Breakfast, lunch and dinner for the whole week.</p>
+<ul>
+<li>Hold a meal and drag it to another day</li>
+<li>A reminder when it is time to start cooking</li>
+<li>A nudge the night before to soak or marinate</li>
+</ul>
+</div>
+<div class="long">
 <p>Put recipes on breakfast, lunch or dinner, and hold one to drag it to another day. Nalapakam works out when to start each one.</p>
 <ul>
 <li>A reminder arrives the recipe’s own cooking time before the meal.</li>
 <li>Another the evening before, when something needs soaking or marinating.</li>
 <li>Reminders are made on your iPhone and work offline.</li>
 </ul>
+</div>
 </div>
 <div class="pair big">
 <figure><img class="shot tablet" src="img/ipad-plan.webp" width="1100" height="1467" alt="The Plan tab on an iPad: the week on the left, the chosen dinner open beside it" loading="lazy"></figure>
@@ -221,12 +300,22 @@ footer .fine a { margin-right: 0; }
 <div class="words">
 <p class="kicker">Cook</p>
 <h2>One step at a <em>time</em></h2>
+<div class="brief">
+<p>Large type, and the screen stays awake.</p>
+<ul>
+<li>Timers that ring even outside the app</li>
+<li>The video jumps to each step</li>
+<li>Hands busy? Say <kbd>next</kbd> or <kbd>start timer</kbd></li>
+</ul>
+</div>
+<div class="long">
 <p>Cook mode shows one step in large type, keeps the screen awake and lights the stove when you start.</p>
 <ul>
 <li>Timers that ring even when you leave the app.</li>
 <li>The source video above the step, jumping to the moment the cook shows it, so you can watch how it is done. On an iPad it runs the full width of the screen.</li>
 <li>Hands covered in dough? Say <kbd>next</kbd>, <kbd>back</kbd>, <kbd>read it</kbd>, <kbd>start timer</kbd>, <kbd>pause</kbd> or <kbd>play</kbd>. Listening happens on your iPhone; nothing is recorded or sent.</li>
 </ul>
+</div>
 </div>
 <div class="pair big">
 <figure><video class="shot tablet" src="img/ipad-cook-video.mp4" poster="img/ipad-cook-poster.webp" width="1100" height="1466" autoplay muted loop playsinline preload="metadata" aria-label="Cook mode on an iPad: the video across the top jumps to each step"></video></figure>
@@ -238,12 +327,22 @@ footer .fine a { margin-right: 0; }
 <div class="words">
 <p class="kicker">Languages</p>
 <h2>In the words <em>you</em> use at home</h2>
+<div class="brief">
+<p>Tamil, Telugu, Kannada, Hindi, Malayalam or Spanish.</p>
+<ul>
+<li>Words from home: tamarind is புளி</li>
+<li>Change any word to the one your family says</li>
+<li>English names underneath, for the shop</li>
+</ul>
+</div>
+<div class="long">
 <p>Read any recipe in <strong>Tamil, Telugu, Kannada, Hindi, Malayalam</strong> or <strong>Spanish</strong>, and switch back to English with a tap. Amounts and timers stay as they are.</p>
 <ul>
 <li>Kitchen words come from a home glossary, so tamarind is புளி and jaggery is गुड़, not a textbook word.</li>
 <li>Change any word to the one your family says, and it is kept with the recipe.</li>
 <li>Show the English name under each ingredient, for the shop.</li>
 </ul>
+</div>
 </div>
 <figure><img class="shot" src="img/tamil.webp" width="600" height="1304" alt="Weeknight Chana Masala in Tamil with English names under each ingredient" loading="lazy"></figure>
 </section>
@@ -252,7 +351,8 @@ footer .fine a { margin-right: 0; }
 <div class="words">
 <p class="kicker">Optimized for iPhone Duo</p>
 <h2>Like an <em>open</em> cookbook</h2>
-<p>Nalapakam is made for iPhone Duo. Open it out and a recipe spreads across two pages: the picture and ingredients on the left, the method on the right. In cook mode the video plays on one side, jumping to each step, while the step and its ingredients sit on the other. Stand it up like a laptop and the video fills the top screen while the step waits on the bottom one. Fold it shut and it is a phone again. An iPad gets the same open book.</p>
+<p class="brief">Open it out and a recipe spreads across two pages. Stand it up like a laptop and the video sits on top. Fold it shut and it is a phone again.</p>
+<p class="long">Nalapakam is made for iPhone Duo. Open it out and a recipe spreads across two pages: the picture and ingredients on the left, the method on the right. In cook mode the video plays on one side, jumping to each step, while the step and its ingredients sit on the other. Stand it up like a laptop and the video fills the top screen while the step waits on the bottom one. Fold it shut and it is a phone again. An iPad gets the same open book.</p>
 </div>
 <div class="duo">
 <figure><img class="shot tablet" src="img/duo-recipe.webp" width="1100" height="774" alt="An open iPhone Duo showing Paneer Butter Masala across two pages: photo and ingredients left, method right" loading="lazy"><figcaption>An open iPhone Duo: the recipe as a two-page spread.</figcaption></figure>
@@ -279,9 +379,18 @@ footer .fine a { margin-right: 0; }
 <div class="words">
 <p class="kicker">No account needed</p>
 <h2>Free to <em>start</em>, yours to <em>keep</em></h2>
+<div class="brief">
+<ul>
+<li>No key needed: Apple Intelligence or a free chat app reads your recipes</li>
+<li>A free Google Gemini key adds videos and Indian languages (<a href="keys/">how</a>)</li>
+<li>Keys stay on your iPhone</li>
+</ul>
+</div>
+<div class="long">
 <p>Nalapakam reads recipes without any key: with Apple Intelligence where your iPhone has it, or by handing the recipe to the free ChatGPT, Claude or Gemini app and bringing the reply back.</p>
 <p>The one key worth having is a <strong>free Google Gemini key</strong>, made in a minute with your Google account. It lets Nalapakam watch cooking videos and reels and hear Tamil, Telugu, Kannada and Hindi. <a href="keys/">How to get one</a>.</p>
 <p>Keys stay in your iPhone’s Keychain and go only to the company they belong to.</p>
+</div>
 </div>
 <figure><img class="shot" src="img/settings.webp" width="600" height="1304" alt="Settings: Use Apple Intelligence, Without a key, Google Gemini key and Other popular models" loading="lazy"></figure>
 </section>
